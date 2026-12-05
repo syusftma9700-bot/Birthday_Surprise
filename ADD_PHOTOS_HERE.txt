@@ -1,0 +1,4 @@
+Add your own photos here:
+AFRA: afra1.jpg, afra2.jpg, afra3.jpg
+HASSAAN: hassaan1.jpg, hassaan2.jpg, hassaan3.jpg
+You can add more photos by editing the lists in app.py.
