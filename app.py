@@ -91,13 +91,25 @@ def go(page):
     st.session_state.page = page
 
 def gallery(files, title, color):
-    st.markdown(f"<h2 style='text-align:center;color:{color};font-family:Playfair Display'>{title}</h2>",
-                unsafe_allow_html=True)
-    photos = [p for p in files if os.path.isfile(p)]
+    st.markdown(
+        f"<h2 style='text-align:center;color:{color};font-family:Playfair Display'>{title}</h2>",
+        unsafe_allow_html=True
+    )
+
+    photos = []
+
+    for photo in files:
+        if os.path.exists(photo):
+            photos.append(photo)
+        else:
+            st.warning(f"Image not found: {photo}")
+
     if not photos:
-        st.info("Add photos to the images folder to show your memories here.")
+        st.info("No photographs found.")
         return
+
     cols = st.columns(2)
+
     for i, photo in enumerate(photos):
         with cols[i % 2]:
             st.image(photo, use_container_width=True)
