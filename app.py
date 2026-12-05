@@ -101,29 +101,21 @@ if "page" not in st.session_state:
 def go(page):
     st.session_state.page = page
 
+
 def gallery(files, title, color):
     st.markdown(
         f"<h2 style='text-align:center;color:{color};font-family:Playfair Display'>{title}</h2>",
         unsafe_allow_html=True
     )
 
-    photos = []
-
-    for photo in files:
-        if os.path.exists(photo):
-            photos.append(photo)
-        else:
-            st.warning(f"Image not found: {photo}")
-
-    if not photos:
-        st.info("No photographs found.")
-        return
-
     cols = st.columns(2)
 
-    for i, photo in enumerate(photos):
-        with cols[i % 2]:
-            st.image(photo, use_container_width=True)
+    for i, photo in enumerate(files):
+        try:
+            with cols[i % 2]:
+                st.image(photo, use_container_width=True)
+        except Exception as e:
+            st.error(f"Cannot open this photo: {os.path.basename(photo)}")
 
 def footer():
     st.markdown("<hr><p class='small'>Made with endless love ❤️</p>", unsafe_allow_html=True)
