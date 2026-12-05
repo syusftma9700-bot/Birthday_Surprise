@@ -32,8 +32,19 @@ wonderful friends and endless chocolates!
 Never stop being curious, brave and wonderful.
 Your aunt loves you to the moon and back! 🚀"""
 
-AFRA_PHOTOS = [f"images/afra{i}.jpg" for i in range(1, 4)]
-HASSAAN_PHOTOS = [f"images/hassaan{i}.jpg" for i in range(1, 4)]
+import os
+
+AFRA_PHOTOS = [
+    "images/afra1.jpg",
+    "images/afra2.jpg",
+    "images/afra3.jpg"
+]
+
+HASSAAN_PHOTOS = [
+    "images/hassaan1.jpg",
+    "images/hassaan2.jpg",
+    "images/hassaan3.jpg"
+]
 
 st.markdown("""
 <style>
